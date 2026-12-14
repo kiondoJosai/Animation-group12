@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0e17" />
+    <title>Orbit / Keyframe Studio</title>
+  </head>
+  <body>
+    <main class="studio">
+      <header class="topbar">
+        <a class="wordmark" href="./" aria-label="Orbit keyframe studio home"><span class="mark">O</span> ORBIT <span class="wordmark-light">/ KEYFRAME STUDIO</span></a>
+        <span class="live-status"><span class="live-dot"></span> REAL-TIME PREVIEW</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">MOTION STUDY 001 <span>·</span> 3D TIMELINE</p>
+          <h1 id="page-title">Every frame has a <span>story.</span></h1>
+          <p class="subtitle">Two objects. Shared keyframes. Different motion.</p>
+        </div>
+        <div class="spec-card" aria-label="Animation specifications">
+          <div><span class="spec-value">30 <small>FPS</small></span><span class="spec-label">PREVIEW RATE</span></div>
+          <div><span class="spec-value">08 <small>SEC</small></span><span class="spec-label">LOOP DURATION</span></div>
+          <div><span class="spec-value">240</span><span class="spec-label">TIMELINE FRAMES</span></div>
+        </div>
+      </section>
+
+      <section class="preview-panel" aria-label="3D animation preview">
+        <div class="preview-heading"><span>SCENE VIEWPORT</span><span class="viewport-hint">DRAG THE PLAYHEAD TO SCRUB</span></div>
+        <div id="viewport" class="viewport">
+          <div class="scene-label scene-label-a"><span class="legend-swatch amber"></span>01 / LINEAR</div>
+          <div class="scene-label scene-label-b"><span class="legend-swatch cyan"></span>02 / SMOOTH</div>
+          <div id="renderer-host" class="renderer-host"></div>
+          <div class="axis-label">WORLD SPACE <span>·</span> X / Y / Z</div>
+        </div>
+      </section>
+
+      <section class="timeline-panel" aria-label="Animation timeline controls">
+        <div class="transport-row">
+          <div class="transport-controls">
+            <button id="play-button" class="button button-play" type="button" aria-label="Play animation"><span class="play-icon" aria-hidden="true">▶</span><span>Play</span></button>
+            <button id="pause-button" class="button button-secondary" type="button" aria-label="Pause animation"><span aria-hidden="true">Ⅱ</span><span>Pause</span></button>
+            <button id="reset-button" class="button button-reset" type="button" aria-label="Reset animation"><span aria-hidden="true">↺</span><span>Reset</span></button>
+          </div>
+          <div class="time-readout" aria-live="polite"><span id="time-readout">00:00.00</span><span class="readout-divider">/</span><span>00:08.00</span><span class="frame-readout">FRAME <b id="frame-readout">000</b> / 240</span></div>
+        </div>
+
+        <div class="timeline-wrap">
+          <div class="timeline-scale" aria-hidden="true"><span>00:00</span><span>00:02</span><span>00:04</span><span>00:06</span><span>00:08</span></div>
+          <div class="timeline-track">
+            <div class="track-name"><span class="legend-swatch amber"></span>SPHERE <small>LINEAR</small></div>
+            <div class="track-rail" aria-hidden="true">
+              <span class="keyframe-pin" style="left:0%"></span><span class="keyframe-pin" style="left:25%"></span><span class="keyframe-pin" style="left:50%"></span><span class="keyframe-pin" style="left:75%"></span><span class="keyframe-pin" style="left:100%"></span>
+            </div>
+          </div>
+          <div class="timeline-track">
+            <div class="track-name"><span class="legend-swatch cyan"></span>BOX <small>SMOOTH</small></div>
+            <div class="track-rail" aria-hidden="true">
+              <span class="keyframe-pin cyan-pin" style="left:0%"></span><span class="keyframe-pin cyan-pin" style="left:25%"></span><span class="keyframe-pin cyan-pin" style="left:50%"></span><span class="keyframe-pin cyan-pin" style="left:75%"></span><span class="keyframe-pin cyan-pin" style="left:100%"></span>
+            </div>
+          </div>
+          <input id="timeline-slider" class="timeline-slider" type="range" min="0" max="8" step="0.01" value="0" aria-label="Animation timeline, in seconds" aria-valuetext="0 seconds" />
+        </div>
+        <div class="keyframe-caption"><span class="keyframe-diamond" aria-hidden="true">◆</span> KEYFRAMES <span class="caption-muted">0s · 2s · 4s · 6s · 8s</span><span class="caption-spacer"></span><span class="clock-note">TIME-BASED PLAYBACK <span>·</span> FRAME-INDEPENDENT</span></div>
+      </section>
+
+      <section class="explanation" aria-label="Interpolation comparison">
+        <article class="explanation-card"><span class="card-index">A</span><div><h2>Linear interpolation</h2><p>Constant rate between keys. <code>p(u) = (1 − u)p₀ + up₁</code></p></div><span class="curve linear-curve" aria-hidden="true"><svg viewBox="0 0 64 30"><path d="M2 27 62 3" /></svg></span></article>
+        <article class="explanation-card"><span class="card-index">B</span><div><h2>Smooth interpolation</h2><p>Ease-in / ease-out with <code>u²(3 − 2u)</code>.</p></div><span class="curve smooth-curve" aria-hidden="true"><svg viewBox="0 0 64 30"><path d="M2 27 C20 27 18 3 62 3" /></svg></span></article>
+      </section>
+      <footer><span>ORBIT STUDY <span>·</span> KEYFRAMES DEFINE STATES, INTERPOLATION FILLS THE GAPS</span><span>BUILT FOR THE IN-BETWEEN</span></footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
